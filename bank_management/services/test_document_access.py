@@ -143,6 +143,7 @@ class StrangerVisitsEveryUrlTests(TestCase):
             reverse("login"),
             reverse("pwa_service_worker"),
             reverse("pwa_offline"),
+            "/healthz/",
             "/manifest.webmanifest",  # PWA manifest: browsers fetch it without logging in
             # Add other pages that are meant to be public here.
         }

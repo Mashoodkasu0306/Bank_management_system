@@ -179,7 +179,14 @@ STORAGES = {
 }
 LOGIN_URL = 'login'
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+# ---- Uploaded files (Phase 14E-2) ----
+# In production set DJANGO_MEDIA_ROOT to a folder on a PERSISTENT disk (it must survive redeploys).
+MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT") or (BASE_DIR / "media"))
+# While "manage.py test" runs, uploads go to a temp folder so tests never fill the real media/ folder.
+import sys
+import tempfile
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    MEDIA_ROOT = Path(tempfile.gettempdir()) / "bank_management_test_media"
 
 # Faster password hashing, used only when running tests.
 import sys

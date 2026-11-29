@@ -1,8 +1,11 @@
 from django.contrib import admin
 from django.urls import path, include
 
+from core.health import healthz
+
 urlpatterns = [
     path('', include('core.pwa_urls')),
+    path('healthz/', healthz, name='healthz'),
     path('admin/', admin.site.urls),
     path('', include('users.urls')),
     path("accounts/", include("accounts.urls")),
