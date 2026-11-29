@@ -3,7 +3,8 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from audit.lockout import is_locked_out, LOCKOUT_MINUTES
+from audit.lockout import is_locked_out, is_ip_blocked, LOCKOUT_MINUTES
+from core.clientip import client_ip
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.views.decorators.cache import never_cache
@@ -41,7 +42,7 @@ def user_login(request):
             return render(request, "users/login.html")
 
         # Lockout after too many recent failed logins for this username.
-        if is_locked_out(username):
+        if is_locked_out(username) or is_ip_blocked(client_ip(request)):
             messages.error(
                 request,
                 f"Too many failed attempts. Please wait {LOCKOUT_MINUTES} minutes and try again.",

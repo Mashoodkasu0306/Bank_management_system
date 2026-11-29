@@ -38,3 +38,21 @@ def is_locked_out(username):
         created_at__gt=since,
     ).count()
     return failures >= FAILED_LOGIN_LIMIT
+
+
+
+# Higher than the per-username limit: a college or an office can share one IP address.
+IP_FAILURE_LIMIT = 20
+
+
+def is_ip_blocked(ip):
+    """True when this address has too many failed logins in the same window as the alert."""
+    if not ip:
+        return False
+    since = timezone.now() - timedelta(minutes=FAILED_LOGIN_WINDOW_MINUTES)
+    failures = AuditLog.objects.filter(
+        action=Actions.LOGIN_FAILED,
+        ip_address=ip,
+        created_at__gte=since,
+    ).count()
+    return failures >= IP_FAILURE_LIMIT

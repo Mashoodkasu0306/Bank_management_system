@@ -1,11 +1,13 @@
+from core.clientip import client_ip
+
 from .models import AuditLog
 
 
 def _client_ip(request):
-    """Uses REMOTE_ADDR only. Headers like X-Forwarded-For can be faked by the caller."""
+    """Trusted-proxy aware client address (see core/clientip.py)."""
     if request is None:
         return None
-    return request.META.get("REMOTE_ADDR") or None
+    return client_ip(request)
 
 
 def log_action(action, request=None, actor=None, target_type="", target_id=None,
