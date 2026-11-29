@@ -1,0 +1,1 @@
+web: cd bank_management && gunicorn bank_management.wsgi --bind 0.0.0.0:${PORT:-8000} --workers 3 --access-logfile -
