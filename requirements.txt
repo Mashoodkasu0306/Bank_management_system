@@ -3,7 +3,11 @@
 asgiref==3.11.1
 charset-normalizer==3.5.1
 Django==6.0.9
+gunicorn==27.0.1
 pillow==12.3.0
+psycopg==3.3.9
+psycopg-binary==3.3.9
 reportlab==5.0.1
 sqlparse==0.6.0
 tzdata==2025.3
+whitenoise==6.12.0
